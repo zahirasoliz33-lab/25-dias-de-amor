@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 días de amor ❤️</title>
+<style>
+:root{--wine:#650f2c;--red:#a51f43;--pink:#ffd7e2;--gold:#f6d58a;--cream:#fff7f2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(circle at 15% 10%,#a93b5b 0,transparent 30%),radial-gradient(circle at 85% 30%,#8b2446 0,transparent 28%),linear-gradient(145deg,#31091c,#74132f 55%,#3b0b20);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 80px 120px,#fff,transparent),radial-gradient(1px 1px at 150px 70px,#fff,transparent);background-size:190px 170px;animation:snow 14s linear infinite}
+@keyframes snow{to{background-position:0 340px}}
+main{width:min(100% - 28px,900px);margin:auto;padding:38px 0 55px;text-align:center;position:relative}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.02;margin:12px 0;color:#fff0f3;text-shadow:0 3px 25px #ffb4c866}
+.subtitle{max-width:570px;margin:0 auto 20px;line-height:1.6;color:#ffe2e9;font-size:17px}
+.heart{color:#ff9db7}.counter{display:inline-block;border:1px solid #f6d58a77;border-radius:999px;padding:9px 17px;color:var(--gold);font:12px Arial,sans-serif;letter-spacing:.08em;margin:5px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.door{min-height:112px;border:1px solid #f6d58a88;border-radius:17px;background:linear-gradient(145deg,#b92e53,#78152f);color:white;cursor:pointer;box-shadow:0 7px 18px #16020b66;transition:transform .2s,filter .2s;padding:10px 4px;font-family:inherit}
+.door:hover:not(:disabled){transform:translateY(-5px);filter:brightness(1.13)}
+.door:disabled{cursor:not-allowed;filter:grayscale(.5);opacity:.65;background:linear-gradient(145deg,#593044,#321b2a)}
+.num{display:block;font: bold 27px Arial,sans-serif;color:var(--gold);margin-bottom:7px}
+.gift{font-size:25px}.door small{display:block;font:10px Arial,sans-serif;letter-spacing:.08em;margin-top:6px}
+.note{margin:25px auto 0;max-width:600px;color:#f9dce4;font:12px/1.6 Arial,sans-serif}
+footer{margin-top:35px;color:#eab9c8;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#16040dcc;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}.panel{width:min(100%,520px);max-height:85vh;overflow:auto;background:var(--cream);color:#5a1730;border-radius:22px;padding:26px;box-shadow:0 20px 70px #0008;position:relative}
+.panel h2{font-size:30px;margin:8px 0 12px}.panel p{line-height:1.65;white-space:pre-wrap}.close{position:absolute;right:14px;top:12px;border:0;background:#f4dce4;color:#6a1934;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.open-link{display:inline-block;background:#8d1c3d;color:white;padding:11px 17px;border-radius:999px;text-decoration:none;margin:8px 4px;font:13px Arial,sans-serif}
+audio{width:100%;margin-top:12px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:100px}.num{font-size:24px}main{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<main>
+  <div class="kicker">Un diciembre hecho para nosotros</div>
+  <h1>25 días de <span class="heart">amor</span></h1>
+  <p class="subtitle">Cada día es una pequeña sorpresa. Abrí una ventanita, descubrí lo que preparé para vos y recordá que, incluso a la distancia, estoy cerquita de tu corazón. ❤️</p>
+  <div class="counter" id="counter">CARGANDO CALENDARIO…</div>
+  <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+  <p class="note">Los regalos se desbloquean según la fecha. Si una ventanita todavía tiene un candado, guardá la sorpresa para su día. ✨</p>
+  <footer>Hecho con muchísimo amor, especialmente para vos. ❤️</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="panel">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <div class="kicker" style="color:#a51f43">Tu sorpresa del día</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div id="modalLinks"></div>
+    <div id="musicArea"></div>
+  </div>
+</div>
+<script>
+// CAMBIÁ EL AÑO SI ESTÁS PREPARANDO OTRO DICIEMBRE.
+const YEAR = 2026;
+
+// Editá los textos y pegá tus enlaces de Canva, fotos, videos o canciones.
+// Dejá url como "" si no querés agregar un enlace.
+const gifts = [
+ {title:"Una cartita para vos",text:"Quería empezar diciembre recordándote lo importante que sos para mí. Gracias por existir y por hacer más lindos mis días. ❤️",url:"",music:""},
+ {title:"Un recuerdo nuestro",text:"Acá va una foto especial de nosotros. Escribí por qué este recuerdo significa tanto para vos.",url:"",music:""},
+ {title:"Una canción especial",text:"Esta canción me hace pensar en vos. Escuchala imaginando que estoy a tu lado.",url:"",music:""},
+ {title:"Un abrazo a la distancia",text:"Hoy tu regalo es un abrazo enorme. Cuando nos veamos, te debo uno de verdad.",url:"",music:""},
+ {title:"Cinco cosas que amo de vos",text:"1. Tu forma de ser.\\n2. Tu sonrisa.\\n3. Cómo me hacés sentir.\\n4. Tus pequeños detalles.\\n5. Que seas vos.",url:"",music:""},
+ {title:"Una cita virtual",text:"Actividad de hoy: preparen algo rico, hagan una videollamada y tengan una cita como si estuvieran juntos.",url:"",music:""},
+ {title:"Un video para vos",text:"Hoy preparé algo para que puedas verme y sentirme un poquito más cerca.",url:"",music:""},
+ {title:"Una promesa",text:"Prometo seguir cuidando esto tan lindo que estamos construyendo, con paciencia, cariño y sinceridad.",url:"",music:""},
+ {title:"Nuestro próximo plan",text:"Contame qué es lo primero que querés hacer cuando podamos estar juntos.",url:"",music:""},
+ {title:"Un mini poema",text:"Aunque haya kilómetros entre nosotros, siempre encuentro un camino para llegar a vos: el que guarda mi corazón.",url:"",music:""},
+ {title:"Una foto que adoro",text:"Agregá acá otra foto y contale qué detalle de ese momento nunca querés olvidar.",url:"",music:""},
+ {title:"Vale por…",text:"Este vale se puede canjear por una cita, una película juntos o una tarde entera de mimos cuando nos encontremos.",url:"",music:""},
+ {title:"Nuestra playlist",text:"Agregá el enlace a una playlist que represente su historia.",url:"",music:""},
+ {title:"Un mensaje sorpresa",text:"No importa qué tan largo sea el día: siempre hay un ratito en el que me acuerdo de vos.",url:"",music:""},
+ {title:"Un desafío de pareja",text:"Desafío: cada uno elige tres preguntas para conocerse todavía más. ¡Sin respuestas aburridas!",url:"",music:""},
+ {title:"Una razón para sonreír",text:"Ojalá esta sorpresa te saque una sonrisa. Si lo logré, mi día ya es mejor.",url:"",music:""},
+ {title:"Un recuerdo favorito",text:"Escribí acá uno de tus momentos favoritos conmigo y por qué lo guardarías para siempre.",url:"",music:""},
+ {title:"Una noche de película",text:"Actividad: elijan una película, preparen pochoclos y mírenla al mismo tiempo por videollamada.",url:"",music:""},
+ {title:"Lo que admiro de vos",text:"Admiro muchas cosas de vos, incluso esas que quizás vos no notás. Nunca dejes de ser esa persona tan especial.",url:"",music:""},
+ {title:"Un regalo hecho por mí",text:"Hoy toca una sorpresa especial. Pegá acá el enlace de tu diseño, dibujo o regalo digital.",url:"",music:""},
+ {title:"Una canción para nosotros",text:"Agregá una canción y explicá qué parte te hace pensar en su relación.",url:"",music:""},
+ {title:"Una lista de sueños",text:"Escriban tres cosas que quieren hacer juntos en el futuro. ¡Que sean sueños grandes!",url:"",music:""},
+ {title:"Un video con cariño",text:"Pegá acá un video que hayas preparado especialmente para esta ocasión.",url:"",music:""},
+ {title:"La carta más especial",text:"Ya casi llega Navidad. Quiero que sepas que sos una parte muy importante de mi vida y que agradezco cada momento compartido.",url:"",music:""},
+ {title:"Feliz Navidad, mi amor",text:"¡Feliz Navidad! ❤️ Este calendario termina, pero ojalá nuestra historia siga llenándose de recuerdos, risas, abrazos y muchísimos diciembres más. Te quiero muchísimo.",url:"",music:""}
+];
+
+const calendar=document.getElementById("calendar");
+const counter=document.getElementById("counter");
+const modal=document.getElementById("modal");
+const linkBox=document.getElementById("modalLinks");
+const musicArea=document.getElementById("musicArea");
+const today=new Date();
+const localToday=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+const start=new Date(YEAR,11,1);
+const end=new Date(YEAR,11,25);
+const validYear=today.getFullYear()===YEAR;
+let unlocked=0;
+if(validYear && today.getMonth()===11) unlocked=Math.min(25,today.getDate());
+else if(today> end) unlocked=25;
+counter.textContent = validYear && today.getMonth()===11
+ ? `${unlocked} DE 25 SORPRESAS DESBLOQUEADAS`
+ : (today.getFullYear()>YEAR || (today.getFullYear()===YEAR && today.getMonth()>11) ? "¡TODAS LAS SORPRESAS ESTÁN ABIERTAS!" : "EL CALENDARIO COMIENZA EL 1 DE DICIEMBRE");
+
+gifts.forEach((gift,i)=>{
+ const day=i+1;
+ const button=document.createElement("button");
+ const isOpen=localToday>=new Date(YEAR,11,day);
+ button.className="door";
+ button.disabled=!isOpen;
+ button.innerHTML=`<span class="num">${String(day).padStart(2,"0")}</span><span class="gift">${isOpen?"🎁":"🔒"}</span><small>${isOpen?"ABRIR":"PRÓXIMAMENTE"}</small>`;
+ button.setAttribute("aria-label",isOpen?`Abrir regalo del día ${day}`:`Día ${day}, bloqueado`);
+ button.addEventListener("click",()=>openGift(day,gift));
+ calendar.appendChild(button);
+});
+function openGift(day,gift){
+ document.getElementById("modalTitle").textContent=`Día ${day}: ${gift.title}`;
+ document.getElementById("modalText").textContent=gift.text;
+ linkBox.innerHTML="";
+ musicArea.innerHTML="";
+ if(gift.url){const a=document.createElement("a");a.className="open-link";a.href=gift.url;a.target="_blank";a.rel="noopener";a.textContent="Abrir mi sorpresa ❤️";linkBox.appendChild(a);}
+ if(gift.music){const audio=document.createElement("audio");audio.controls=true;audio.src=gift.music;musicArea.appendChild(audio);}
+ modal.classList.add("show");
+}
+document.getElementById("close").addEventListener("click",()=>modal.classList.remove("show"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+</script>
+</body>
+</html>
